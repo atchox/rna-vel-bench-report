@@ -13,7 +13,7 @@ def generate_df(paths: list[Path]) -> pd.DataFrame:
         parts = p.parts
 
         dataset = parts[parts.index("datasets") + 1]
-        velocity = parts[parts.index("velocity") + 1]
+        method = parts[parts.index("methods") + 1]
         metric = parts[parts.index("metrics") + 1]
 
         with open(p) as f:
@@ -22,7 +22,7 @@ def generate_df(paths: list[Path]) -> pd.DataFrame:
         rows.append(
             {
                 "dataset": dataset,
-                "method": velocity,
+                "method": method,
                 "metric": metric,
                 "value": metric_data["overall"],
             }
